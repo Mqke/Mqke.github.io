@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner - Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://mqke.github.io/Scanner/cssV4.css">
+    <script src="https://mqke.github.io/Scanner/scriptV4.js" defer></script>
+</head>
+<body>
+
+%ScanResult%
+
+<main>
+<div class="row">
+    <section class="card detections">
+        <header class="card-header">
+            <i class="fa fa-crosshairs" aria-hidden="true"></i>
+            <h2>Detections</h2>
+        </header>
+        <div class="table-container">
+            %DetectionsDatas%
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="card accounts">
+        <header class="card-header">
+            <i class="fa fa-user" aria-hidden="true"></i>
+            <h2>Accounts</h2>
+        </header>
+        <div class="table-container">
+            <table>
+                <tbody>
+                    %AccountsDatas%
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="card scan-info">
+        <header class="card-header">
+            <i class="fa fa-info-circle" aria-hidden="true"></i>
+            <h2>Scan Informations</h2>
+        </header>
+        <div class="table-container">
+            <table>
+                <tbody>
+                    %ScanInformationsDatas%
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="card processes">
+        <header class="card-header">
+            <i class="fa fa-microchip" aria-hidden="true"></i>
+            <h2>Processes</h2>
+        </header>
+        <div class="table-container">
+            <table>
+                <tbody>
+                    %ProcessesDatas%
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="card pca">
+        <header class="card-header">
+            <i class="fa fa-folder" aria-hidden="true"></i>
+            <h2>PCAClient</h2>
+        </header>
+        <div class="table-container">
+            <table>
+                <tbody>
+                    %PCAClientDatas%
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="row">
+    <section class="card activities">
+        <header class="card-header">
+            <i class="fa fa-clock-rotate-left" aria-hidden="true"></i>
+            <h2>Activities</h2>
+        </header>
+        <div class="table-container">
+            <table>
+                <tbody>
+                    %ActivitiesDatas%
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+</main>
+
+</body>
+</html>
