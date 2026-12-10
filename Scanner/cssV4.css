@@ -1,0 +1,192 @@
+:root {
+    --bg: #12151a;
+    --panel: #1a1e25;
+    --panel-head: #20252e;
+    --line: #2b313c;
+    --text: #e4e7ec;
+    --muted: #949dac;
+    --accent: #7eaaff;
+
+    --cheating: 255, 82, 82;
+    --suspicious: 255, 200, 40;
+    --clean: 74, 222, 110;
+
+    /* Couleur du verdict, mise à jour plus bas selon le contenu */
+    --verdict: var(--clean);
+    color-scheme: dark;
+}
+
+body:has(.Suspicious) { --verdict: var(--suspicious); }
+body:has(.Cheating)   { --verdict: var(--cheating); }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html { scrollbar-color: #4a5261 transparent; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 "IBM Plex Sans", "Segoe UI", sans-serif;
+    padding-top: 4px;
+}
+
+/* Barre du verdict, fixe pendant le défilement */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 4px;
+    background: rgb(var(--verdict));
+    z-index: 10;
+}
+
+/* ---------- Résultat global (%ScanResult%) ---------- */
+
+#header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 2rem 2rem 0;
+    padding: 1.5rem;
+    border: 1px solid rgba(var(--verdict), 0.35);
+    border-radius: 10px;
+    background: linear-gradient(100deg, rgba(var(--verdict), 0.14), var(--panel) 60%);
+}
+
+/* ---------- Mise en page ---------- */
+
+.row {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 2rem;
+    margin: 2rem;
+}
+
+.card {
+    flex: 1;
+    min-width: min(100%, 400px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card.detections { border-color: rgba(var(--verdict), 0.45); }
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    background: var(--panel-head);
+    border-bottom: 1px solid var(--line);
+
+    i { color: var(--accent); width: 1.25em; text-align: center; }
+    h2 { font-size: 1rem; font-weight: 600; }
+}
+
+.detections .card-header i { color: rgb(var(--verdict)); }
+
+.table-container {
+    max-height: 440px;
+    overflow: auto;
+    padding: 1rem;
+    scrollbar-width: thin;
+}
+
+/* ---------- Tableaux ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+
+    tr { border-bottom: 1px solid var(--line); }
+    tr:last-child { border-bottom: 0; }
+    tbody tr:hover { background: rgba(126, 170, 255, 0.08); }
+
+    th, td {
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: middle;
+        overflow-wrap: break-word;
+    }
+
+    th { color: var(--muted); font-weight: 500; }
+    a { color: var(--accent); }
+}
+
+/* ---------- Détections et statuts ---------- */
+
+.detection {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.4rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.detection:first-child { margin-top: 0; }
+.detection:last-child  { margin-bottom: 0; }
+
+.Clean      { --status: var(--clean); }
+.Suspicious { --status: var(--suspicious); }
+.Cheating   { --status: var(--cheating); }
+
+:is(.Clean, .Suspicious, .Cheating) {
+    background: rgba(var(--status), 0.09);
+    box-shadow: inset 4px 0 0 rgb(var(--status));
+}
+
+.detection i {
+    flex-shrink: 0;
+    width: 1.25em;
+    text-align: center;
+    color: rgb(var(--status, var(--muted)));
+}
+
+#header {
+    h2 { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; font-weight: 600; }
+    h2 i { color: rgb(var(--status, var(--verdict))); }
+    p  { color: var(--muted); }
+}
+
+#header:is(.Clean, .Suspicious, .Cheating) {
+    border-color: rgba(var(--status), 0.45);
+    box-shadow: inset 6px 0 0 rgb(var(--status));
+}
+
+/* ---------- Colonnes propres à chaque tableau ---------- */
+
+/* Informations : libellé + valeur */
+.scan-info td:first-child { color: var(--muted); white-space: nowrap; }
+.scan-info td:last-child  { overflow-wrap: anywhere; }
+
+/* Processus : nom, date, threads */
+.processes td:nth-child(2) { white-space: nowrap; }
+
+/* Chemins longs */
+.pca td { overflow-wrap: anywhere; }
+
+/* Activités : alerte, date, chemin, action */
+.activities {
+    td:nth-child(1) { width: 2.5rem; }
+    td:nth-child(2),
+    td:nth-child(4) { white-space: nowrap; }
+    td:nth-child(3) { overflow-wrap: anywhere; }
+    tr:has(.fa-triangle-exclamation) { background: rgba(var(--cheating), 0.1); }
+}
+
+@media (max-width: 600px) {
+    .activities td { padding: 6px 4px; font-size: 0.8rem; }
+    .activities td:nth-child(2),
+    .activities td:nth-child(4) { white-space: normal; }
+    #header { margin: 1rem 1rem 0; }
+    .row { margin: 1rem; gap: 1rem; }
+}
