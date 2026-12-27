@@ -80,6 +80,8 @@ for (const [name, columns] of Object.entries(COLUMNS)) {
     const card = document.querySelector("." + name);
     const table = card && card.querySelector("table");
     if (!table || !table.tBodies[0] || !table.tBodies[0].rows.length) continue;
+    // Pas de recherche ni de tri sur un tableau vide
+    if (table.tBodies[0].rows[0].textContent.trim() === "Nothing Found") continue;
     addSearch(card, [...table.tBodies[0].rows]);
     addSort(table, columns);
 }
